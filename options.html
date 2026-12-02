@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タブ整理の設定</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      padding: 32px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1a1a2e;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .badge-red { background: #ef4444; }
+    .badge-green { background: #22c55e; }
+    .badge-blue { background: #3b82f6; }
+
+    .card p {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      resize: vertical;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .auto-open-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .auto-open-item input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+      transition: border-color 0.15s;
+    }
+
+    .auto-open-item input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .auto-open-item input::placeholder {
+      color: #9ca3af;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .btn-icon:hover { background: #f9fafb; border-color: #9ca3af; }
+    .btn-icon.delete:hover { background: #fef2f2; border-color: #fca5a5; color: #ef4444; }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      color: #6b7280;
+      transition: all 0.15s;
+    }
+
+    .btn-add:hover { border-color: #3b82f6; color: #3b82f6; }
+
+    .keep-count-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .keep-count-row input {
+      width: 80px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.15s;
+    }
+
+    .keep-count-row input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .keep-count-row span {
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-save {
+      padding: 10px 28px;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-save:hover { background: #2563eb; }
+
+    .save-status {
+      font-size: 13px;
+      color: #22c55e;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .save-status.show { opacity: 1; }
+
+    .label-pair {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .label-pair span {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .label-pair span:last-child {
+      padding-left: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>タブ整理の設定</h1>
+
+    <!-- 絶対に消すタブ -->
+    <div class="card">
+      <div class="card-header">
+        <h2>絶対に消すタブ</h2>
+        <span class="badge badge-red">強制削除</span>
+      </div>
+      <p>URLにこの文字列が含まれるタブは無条件で閉じます（1行に1パターン）</p>
+      <textarea id="forceClose" spellcheck="false" placeholder="例: slack.com&#10;例: example.com"></textarea>
+    </div>
+
+    <!-- 消さないタブ -->
+    <div class="card">
+      <div class="card-header">
+        <h2>消さないタブ</h2>
+        <span class="badge badge-green">保護</span>
+      </div>
+      <p>URLにこの文字列が含まれるタブは削除対象から除外します（1行に1パターン）</p>
+      <textarea id="protect" spellcheck="false" placeholder="例: localhost:&#10;例: docs.google.com"></textarea>
+    </div>
+
+    <!-- なかったら開くタブ -->
+    <div class="card">
+      <div class="card-header">
+        <h2>なかったら開くタブ</h2>
+        <span class="badge badge-blue">自動オープン</span>
+      </div>
+      <p>判定パターンに一致するタブがなければ、指定URLを自動で開きます</p>
+      <div class="label-pair">
+        <span>判定パターン（部分一致）</span>
+        <span>開くURL</span>
+        <span style="flex:0;width:36px"></span>
+      </div>
+      <div id="autoOpenList"></div>
+      <button class="btn-add" id="addAutoOpen">＋ 追加</button>
+    </div>
+
+    <!-- 残すタブ数 -->
+    <div class="card">
+      <div class="card-header">
+        <h2>残すタブ数</h2>
+      </div>
+      <p>強制削除・重複整理の後、この枚数を残すまで古い順に閉じます</p>
+      <div class="keep-count-row">
+        <input type="number" id="keepCount" min="1" max="100" value="12">
+        <span>枚まで残す</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn-save" id="save">保存</button>
+      <span class="save-status" id="saveStatus">保存しました</span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

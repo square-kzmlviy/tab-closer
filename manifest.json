@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "tab-closer",
+  "version": "2.0",
+  "description": "タブの整理を自動化。強制削除・保護・自動オープンのルールをカスタマイズできます。",
+  "permissions": ["tabs", "storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
